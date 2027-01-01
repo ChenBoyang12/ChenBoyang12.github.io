@@ -1,0 +1,14 @@
+{% assign papers = site.publications | sort: "date" | reverse %}
+{% assign statuses = "forthcoming,published,preprint" | split: "," %}
+{% for status in statuses %}
+  {% assign heading = status | replace: "preprint", "preprints" %}
+  {% assign entries = papers | where: "status", status %}
+  {% if entries.size > 0 %}
+<section class="publication-list" id="{{ heading }}">
+  <h2>{{ heading | capitalize }}</h2>
+  {% for paper in entries %}
+    {% include publication.html paper=paper view=include.view %}
+  {% endfor %}
+</section>
+  {% endif %}
+{% endfor %}

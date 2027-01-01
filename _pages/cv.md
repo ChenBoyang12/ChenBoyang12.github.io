@@ -11,7 +11,7 @@ redirect_from:
 
 Education
 ======
-* First year Ph.D. student at Tsinghua University
+* {{ site.author.bio }}
 * B.Eng. at Tsinghua University, 2024 (delayed graduation due to visa issue)
 * Secondary school at Chengdu Jiaxiang Foreign Languages School, 2019
 
@@ -39,7 +39,7 @@ Skills
   * English
   * German
   * Japanese
-* Progroramming languages
+* Programming languages
   * Advanced
     * C++
     * C
@@ -51,11 +51,9 @@ Skills
     * Linux
     * Java
 
-Publications
+Publications and preprints
 ======
-  <ul>{% for post in site.publications %}
-    {% include archive-single-cv.html %}
-  {% endfor %}</ul>
+{% include publication-list.html view="cv" %}
   
 Talks
 ======

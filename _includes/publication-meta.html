@@ -1,0 +1,18 @@
+{% unless include.view == "home" %}
+  {% capture author_name %}<strong>{{ site.author.name | escape }}</strong>{% endcapture %}
+  <p class="publication__authors">{{ include.paper.authors | escape | replace: site.author.name, author_name }}</p>
+{% endunless %}
+<p class="publication__links">
+  {% if include.paper.venue %}
+    <span><a href="{{ include.paper.paperurl }}">{{ include.paper.venue }}</a>{% if include.paper.status == "forthcoming" %} (to appear){% endif %}</span>
+  {% else %}
+    <span>Preprint, {{ include.paper.date | date: "%b %Y" }}</span>
+  {% endif %}
+  {% if include.paper.presentation %}
+    <span><a href="{{ include.paper.presentation_url }}">{{ include.paper.presentation }}</a></span>
+  {% endif %}
+  <span><a href="https://arxiv.org/abs/{{ include.paper.arxiv }}">arXiv:{{ include.paper.arxiv }}</a></span>
+  {% unless include.view == "cv" %}
+    <span><a href="https://arxiv.org/pdf/{{ include.paper.arxiv }}" aria-label="PDF of {{ include.paper.title | escape }}">PDF</a></span>
+  {% endunless %}
+</p>

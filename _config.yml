@@ -10,7 +10,7 @@ locale                   : "en-US"
 title                    : "Boyang Chen"
 title_separator          : "-"
 name                     : &name "Boyang Chen"
-description              : &description "student"
+description              : &description "Boyang Chen, Ph.D. student at Tsinghua University working on quantum cryptography and quantum algorithms."
 url                      : https://ChenBoyang12.github.io # the base hostname & protocol for your site e.g. "https://mmistakes.github.io"
 baseurl                  : "" # the subpath of your site, e.g. "/blog"
 repository               : "ChenBoyang12/ChenBoyang12.github.io"
@@ -82,7 +82,7 @@ analytics:
 author:
   name             : "Boyang Chen"
   avatar           : "profile.png"
-  bio              : "I'm a PhD student at Tsinghua University"
+  bio              : "Third-year Ph.D. student at Tsinghua University"
   location         : "Beijing"
   employer         :
   pubmed           : 

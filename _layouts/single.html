@@ -34,7 +34,9 @@ layout: default
           <p class="page__date"><strong><i class="fa fa-fw fa-calendar" aria-hidden="true"></i> {{ site.data.ui-text[site.locale].date_label | default: "Published:" }}</strong> <time datetime="{{ page.modified | date: "%Y-%m-%d" }}">{{ page.modified | date: "%B %d, %Y" }}</time></p>
         {% endif %}
         
-        {% if page.collection == 'teaching' %}
+        {% if page.collection == 'publications' %}
+          {% include publication-meta.html paper=page %}
+        {% elsif page.collection == 'teaching' %}
           <p> {{ page.type }}, <i>{{ page.venue }}</i>, {{ page.date | default: "1900-01-01" | date: "%Y" }} </p>
         {% elsif page.venue and page.date %}
           <p>Published in <i>{{ page.venue }}</i>, {{ page.date | default: "1900-01-01" | date: "%Y" }} </p>
@@ -54,6 +56,19 @@ layout: default
 
       <section class="page__content" itemprop="text">
         {{ content }}
+        {% if page.collection == 'publications' %}
+          <details class="publication-citation">
+            <summary>Citation</summary>
+            <p>{{ page.authors | escape }}. “{{ page.title | escape }}.”
+            {% if page.reference %}
+              <a href="{{ page.paperurl }}">{{ page.reference }}</a>.
+            {% else %}
+              <a href="https://arxiv.org/abs/{{ page.arxiv }}">arXiv:{{ page.arxiv }}</a> ({{ page.date | date: "%Y" }}).{% if page.venue %} To appear in {{ page.venue }}.{% endif %}
+            {% endif %}
+            </p>
+          </details>
+          <a class="publication-index" href="{{ '/publications/' | relative_url }}">All publications and preprints</a>
+        {% endif %}
         {% if page.link %}<div><a href="{{ page.link }}" class="btn">{{ site.data.ui-text[site.locale].ext_link_label | default: "Direct Link" }}</a></div>{% endif %}
       </section>
 

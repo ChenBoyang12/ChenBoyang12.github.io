@@ -5,12 +5,11 @@ permalink: /publications/
 author_profile: true
 ---
 
-{% if author.googlescholar %}
-  You can also find my articles on <u><a href="{{author.googlescholar}}">my Google Scholar profile</a>.</u>
-{% endif %}
+<nav class="publication-nav" aria-label="Publication sections">
+  <a href="#forthcoming">Forthcoming</a>
+  <a href="#published">Published</a>
+  <a href="#preprints">Preprints</a>
+  <a href="{{ site.author.googlescholar | escape }}">Google Scholar</a>
+</nav>
 
-{% include base_path %}
-
-{% for post in site.publications reversed %}
-  {% include archive-single.html %}
-{% endfor %}
+{% include publication-list.html %}

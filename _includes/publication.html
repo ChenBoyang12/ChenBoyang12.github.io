@@ -1,0 +1,4 @@
+<article class="publication{% if include.view %} publication--{{ include.view }}{% endif %}">
+  <h3><a href="{{ include.paper.url | relative_url }}">{{ include.paper.title | escape }}</a></h3>
+  {% include publication-meta.html paper=include.paper view=include.view %}
+</article>
